@@ -27,7 +27,7 @@ Location picker
 
 ## Tech Stack
 
-- **Frontend:** React
+- **Frontend:** React, OpenStreetMap JavaScript API
 - **Database:** SQLite
 - **Future Plans:** OCR for automatic license plate recognition and data extraction. Mobile application to report incidents quickly from cellphone
 
