@@ -15,6 +15,16 @@ This project aims to shine a light on exactly that. By collecting and visualizin
 - **Trends Over Time** – See how infractions change over time.
 - **Explore the Data** – Dig into different types of violations and uncover patterns.
 
+## Screenshots
+Main view
+<img width="1196" height="1320" alt="Screenshot 2026-12-14 204131" src="https://github.com/user-attachments/assets/68ca5200-cd1e-429d-be20-e6dd5cdebd8c" />
+
+Website reporting form
+<img width="2880" height="1820" alt="ManualEntry" src="https://github.com/user-attachments/assets/6ad37b6e-b251-41f4-a44c-6da48273959d" />
+
+Location picker
+<img width="1012" height="1214" alt="LocationPicker" src="https://github.com/user-attachments/assets/7e26f057-0d98-4731-9bf2-ff5c3390d27f" />
+
 ## Tech Stack
 
 - **Frontend:** React
