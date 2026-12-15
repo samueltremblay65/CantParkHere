@@ -14,48 +14,89 @@ const createMarkerIcon = (color) =>
     iconAnchor: [9, 9]
   });
 
+const defaultColors = [
+                    '#797beb',
+                    '#51cf7f',
+                    '#f4b13d',
+                    '#ed6262',
+                    '#6abfce',
+                    '#ac7dd8',
+                    '#c86998'
+                    ]
+
+const colorMap = { }
+
+const name_map = {
+  "uber": "rideshare (uber)",
+  "company": "company vehicle",
+  "police": "city/police vehicle"
+};
+
+function buildColorMap(categories) {
+  Object.keys(colorMap).forEach(key => {
+    delete colorMap[key];
+  });
+
+  let i = 0;
+  categories.forEach((category) => {
+    colorMap[category] = defaultColors[i++ % 7];
+  });
+}
+
+function generateColorArray(categories) {
+  const colorArray = [];
+
+  categories.forEach((category) => {
+    colorArray.push(colorMap[category]);
+  });
+}
 
 function App() {
   const [locations, setLocations] = useState([]);
   const [showModal, setShowModal] = useState(false);
-  const [statistics, setStatistics] = useState([[], []])
+  const [statistics, setStatistics] = useState([[], [], []]);
 
-  useEffect(() => {
+  async function updateData() {
     fetch('http://localhost:5000/locations')
       .then((response) => response.json())
-      .then((data) => { setLocations(data.reports) })
-      .catch((error) => console.error('Error fetching locations:', error));
+      .then((data) => {
+         setLocations(data.reports);
+      }).catch((error) => console.error('Error fetching locations:', error));
 
     fetch('http://localhost:5000/statistics')
       .then((response) => response.json())
       .then((data) => {
         const categories = [];
         const numbers = [];
+
         data.forEach(element => {
-          categories.push(element[0]);
+          const category = name_map[element[0]] ?? element[0];
+          categories.push(category);
+          console.log(category);
           numbers.push(element[1]);
         });
 
-        setStatistics([categories, numbers]);
+        buildColorMap(categories);
+        const chartColors = generateColorArray(categories);
+        setStatistics([categories, numbers, chartColors]);
       })
       .catch((error) => console.error('Error fetching locations:', error));
+  }
+
+  useEffect(() => {
+    updateData();
   }, []);
 
-  const handleReportSubmit = (formData) => {
-    fetch('http://localhost:5000/report', {
+  const handleReportSubmit = async (formData) => {
+    await fetch('http://localhost:5000/report', {
       method: 'POST',
       body: formData
-    }).then(() => {
-      fetch('http://localhost:5000/locations')
-        .then((response) => response.json())
-        .then((data) => { setLocations(data.reports) })
-        .catch((error) => console.error('Error fetching locations:', error));
     });
 
     setShowModal(false);
-  };
 
-  const pinColor = "#ca5757";
+    await updateData();
+  };
 
   return (
     <div>
@@ -65,7 +106,7 @@ function App() {
           <hr/>
           <p>Map of Ottawa parking infractions that put cyclists in danger.</p>
           <p>You can report infractions by using the button below or on our mobile app.</p>
-          <button onClick={()=> {setShowModal(true)}}>Report Infraction</button>
+          <button className="fancy_button" onClick={()=> {setShowModal(true)}}>Report Infraction</button>
 
           <br></br>
           <br></br>
@@ -77,7 +118,11 @@ function App() {
             <Donut
               categories={statistics[0]}
               numbers={statistics[1]}
+              colors={statistics[2]}
             />
+
+            <br></br>
+            {locations.length > 0 && <button className='fancy_button'>All Statistics</button>}
           </div>
 
 
@@ -104,11 +149,11 @@ function App() {
               <Marker 
                 key={location.id}
                 position={[location.latitude, location.longitude]}
-                icon={createMarkerIcon(pinColor)}
+                icon={createMarkerIcon(colorMap[name_map[location.vehicle_type] ?? location.vehicle_type])}
               >
                 <Popup>
                   <h3>Parking Infraction</h3>
-                  <img src={`http://localhost:5000/images/${location.image}`} width="100%"></img>
+                  <img src={`http://localhost:5000/images/${location.image}`} alt='evidence' width="100%"></img>
                   {location.description && <p>{location.description}</p>}
                 </Popup>
               </Marker>

@@ -89,7 +89,8 @@ def get_locations():
             "latitude": row[4],
             "longitude": row[5],
             "description": row[6],
-            "image": row[7]
+            "image": row[7],
+            "vehicle_type": row[8]
         }
         for row in data
     ]
@@ -126,7 +127,8 @@ def connectDatabase():
             latitude REAL,
             longitude REAL,
             description TEXT,
-            image TEXT
+            image TEXT,
+            vehicle_type TEXT
         )
     """)
 
@@ -178,23 +180,24 @@ def getLatestReports(max=10):
     return rows
 
 
-def addReport(license, incident_timestamp, report_timestamp, latitude, longitude, description, image, type):
+def addReport(license, incident_timestamp, report_timestamp, latitude, longitude, description, image, vehicle_type):
     connection = sqlite3.connect("data/database.db")
     cursor = connection.cursor()
 
     cursor.execute(
         """
-        INSERT INTO reports (license, incident_timestamp, report_timestamp, latitude, longitude, description, image)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-    """, (license, incident_timestamp, report_timestamp, latitude, longitude, description, image),
+        INSERT INTO reports (license, incident_timestamp, report_timestamp, latitude, longitude, description, image, vehicle_type)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """, (license, incident_timestamp, report_timestamp, latitude, longitude, description, image, vehicle_type),
     )
 
     connection.commit()
     connection.close()
 
-    countType(type)
+    countType(vehicle_type)
 
 
+# Will be needed later
 def get_gps_coordinates(image):
     try:
         img = Image.open(image)
@@ -235,6 +238,7 @@ def get_gps_coordinates(image):
         print("GPS extraction error:", repr(e))
         return None, None
 
+# Gets the timestamp from image metadata to use as incident timestamp
 def getImageTimestamp(image):
     img = Image.open(image)
     exif = img.getexif()
@@ -260,9 +264,10 @@ def getImageTimestamp(image):
     return timestamp
 
 
+# Setup
 connectDatabase()
 connectStatistics()
-print(getLatestReports())
+
 
 if __name__ == "__main__":
     app.run(debug=True)

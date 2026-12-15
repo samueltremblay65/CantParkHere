@@ -14,14 +14,7 @@ ChartJS.register(
     Legend
 );
 
-function Donut({ categories, numbers }) {
-
-    const data = {
-        labels: categories,
-        datasets: [
-            {
-                data: numbers,
-                backgroundColor: [
+const defaultColors = [
                     '#797beb',
                     '#51cf7f',
                     '#f4b13d',
@@ -29,7 +22,16 @@ function Donut({ categories, numbers }) {
                     '#6abfce',
                     '#ac7dd8',
                     '#c86998'
-                ],
+                ]
+
+function Donut({ categories, numbers, colors=defaultColors }) {
+
+    const data = {
+        labels: categories,
+        datasets: [
+            {
+                data: numbers,
+                backgroundColor: colors,
                 borderWidth: 0,
                 hoverOffset: 6
             }

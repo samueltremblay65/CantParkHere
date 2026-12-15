@@ -53,6 +53,8 @@ export default function ReportModal({ isOpen, onClose, onSubmit }) {
 
     onSubmit(formData);
     setSelectingLocation(false);
+    setFileError("");
+    setPosition(null);
   };
 
   const handleFileChange = (e) => {
@@ -73,7 +75,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit }) {
           &times;
         </button>
 
-        <h2>Report Parking Infraction</h2>
+        <h2>Report Infraction</h2>
 
         {selectingLocation && (
           <div>
@@ -145,13 +147,13 @@ export default function ReportModal({ isOpen, onClose, onSubmit }) {
           />
 
           <label htmlFor="vehicle_type">Vehicle Type</label>
-          <select id="vehicle_type" name="vehicle_type">
-            <option selected value="car">Car</option>
+          <select id="vehicle_type" name="vehicle_type" defaultValue="car">
+            <option value="car">Car</option>
             <option value="uber">Rideshare (Uber)</option>
             <option value="taxi">Taxi</option>
             <option value="delivery">Delivery</option>
             <option value="company">Company Vehicle</option>
-            <option value="police" selected>Police/City Vehicle</option>
+            <option value="police">Police/City Vehicle</option>
           </select>
 
           <label htmlFor="image">Photo</label>
