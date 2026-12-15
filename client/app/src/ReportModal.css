@@ -1,0 +1,148 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.report-modal {
+  position: relative;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.report-modal h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #555;
+}
+
+.report-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-modal label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.report-modal input,
+.report-modal textarea {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.report-modal textarea {
+  resize: vertical;
+}
+
+.location-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.location-field span {
+  font-size: 13px;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.report-modal button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font: inherit;
+}
+
+.report-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: #eee;
+  white-space: nowrap;
+}
+
+.submit-button {
+  background: #8299d7;
+  color: white;
+  margin-top: 16px;
+}
+
+.submit-button:hover {
+  background: #8299d7;
+}
+
+.location-map {
+  height: 350px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+  cursor: pointer;
+}
+
+select {
+  font-size: large;
+  font-family: inherit;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: none;
+}
+
+.location-instructions {
+  color: #555;
+}
+
+.location-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.file-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0;
+}

@@ -1,0 +1,65 @@
+# ==========================================
+# Project Specific Rules
+# ==========================================
+# Keep src/ tracked (do not ignore)
+
+# Ignore the entire data folder
+data/
+
+# Ignore React dependencies & build output in client/app
+client/app/node_modules/
+client/app/build/
+client/app/dist/
+client/app/.env.local
+client/app/.env.development.local
+client/app/.env.test.local
+client/app/.env.production.local
+
+# ==========================================
+# Python & Flask
+# ==========================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & secrets
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Flask specific
+instance/
+.webassets-cache
+
+# Local databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# ==========================================
+# IDEs and OS Files
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
