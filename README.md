@@ -19,7 +19,7 @@ This project aims to shine a light on exactly that. By collecting and visualizin
 
 - **Frontend:** React
 - **Database:** SQLite
-- **Future Plans:** OCR for automatic license plate recognition and data extraction.
+- **Future Plans:** OCR for automatic license plate recognition and data extraction. Mobile application to report incidents quickly from cellphone
 
 ## What's Next?
 
