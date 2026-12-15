@@ -17,7 +17,7 @@ This project aims to shine a light on exactly that. By collecting and visualizin
 
 ## Screenshots
 Main view
-<img width="1196" height="1320" alt="Screenshot 2026-12-14 204131" src="https://github.com/user-attachments/assets/68ca5200-cd1e-429d-be20-e6dd5cdebd8c" />
+<img width="2880" height="1812" alt="Screenshot 2026-12-14 203756" src="https://github.com/user-attachments/assets/89a25d62-fc6c-4d09-8df5-34ea865007df" />
 
 Website reporting form
 <img width="2880" height="1820" alt="ManualEntry" src="https://github.com/user-attachments/assets/6ad37b6e-b251-41f4-a44c-6da48273959d" />
