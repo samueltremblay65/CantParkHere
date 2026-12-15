@@ -17,13 +17,13 @@ This project aims to shine a light on exactly that. By collecting and visualizin
 
 ## Screenshots
 Main view
-<img width="2880" height="1812" alt="Screenshot 2026-12-14 203756" src="https://github.com/user-attachments/assets/89a25d62-fc6c-4d09-8df5-34ea865007df" />
+<img width="2880" height="1824" alt="image" src="https://github.com/user-attachments/assets/718b0ee5-4296-4eb0-8327-b176467d3467" />
 
 Website reporting form
-<img width="2880" height="1820" alt="ManualEntry" src="https://github.com/user-attachments/assets/6ad37b6e-b251-41f4-a44c-6da48273959d" />
+<img width="2880" height="1816" alt="image" src="https://github.com/user-attachments/assets/9e223fc1-5a87-43ad-bb64-aa556c2ab185" />
 
 Location picker
-<img width="1012" height="1214" alt="LocationPicker" src="https://github.com/user-attachments/assets/7e26f057-0d98-4731-9bf2-ff5c3390d27f" />
+<img width="2880" height="1816" alt="image" src="https://github.com/user-attachments/assets/0b5cf74e-3127-44eb-9fce-6162c13b7a05" />
 
 ## Tech Stack
 
